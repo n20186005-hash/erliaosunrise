@@ -1,0 +1,39 @@
+---
+const { preferences = false } = Astro.props;
+---
+<section class:list={['analytics-controls', !preferences && 'analytics-floating']} aria-label="選用網站統計" lang="zh-Hant-TW"
+  data-analytics-controls
+  data-on="網站統計已開啟。" data-off="網站統計已關閉。"
+  data-deny="拒絕統計" data-withdraw="關閉統計">
+  {!preferences && <aside class="analytics-prompt" data-analytics-prompt hidden aria-label="選用網站統計">
+    <strong>選用網站統計</strong>
+    <p>是否允許 Google Analytics 統計瀏覽的頁面？不論如何選擇，都能繼續使用本站。</p>
+    <div class="analytics-buttons">
+      <button type="button" data-choice="allow">允許統計</button>
+      <button type="button" data-choice="deny">拒絕統計</button>
+    </div>
+    <a class="underline" href="/privacy-policy/#analytics">隱私說明</a> ·
+    <a class="underline" href="/cookie-settings/#analytics-settings">Cookie 設定</a>
+  </aside>}
+  {preferences && <div class="analytics-detail" id="analytics-settings">
+    <h2>選用網站統計</h2>
+    <p>Google Analytics 預設不開啟。您可以允許或拒絕統計，也可以隨時在這裡關閉。<a class="underline" href="/privacy-policy/#analytics">查看處理方式</a>。</p>
+    <p data-analytics-status aria-live="polite">網站統計已關閉。</p>
+    <div class="analytics-buttons">
+      <button type="button" data-choice="allow">允許統計</button>
+      <button type="button" data-choice="deny">拒絕統計</button>
+    </div>
+  </div>}
+</section>
+<script src="./analytics-choice.ts"></script>
+<style>
+  .analytics-controls { margin: .75rem auto; padding: 0 1rem; max-width: 60rem; }
+  .analytics-floating { margin: 0; padding: 0; }
+  .analytics-prompt { position: fixed; z-index: 50; inset: auto .5rem .5rem auto; width: min(24rem, calc(100% - 1rem)); box-sizing: border-box; padding: 1rem; background: white; color: #1f2937; border: 1px solid #64748b; border-radius: .5rem; box-shadow: 0 .25rem 1rem #0003; }
+  .analytics-prompt[hidden] { display: none; }
+  .analytics-detail { padding: .75rem; }
+  .analytics-buttons { display: flex; gap: .5rem; flex-wrap: wrap; margin: .5rem 0; }
+  .analytics-controls button { color: #1f2937; background: white; border: 1px solid #64748b; padding: .4rem .65rem; border-radius: .25rem; }
+  .analytics-controls button:disabled { opacity: .6; }
+  summary { cursor: pointer; text-decoration: underline; }
+</style>
